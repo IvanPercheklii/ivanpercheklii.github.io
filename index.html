@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="EcoData — informatyka w ochronie środowiska. Poznaj monitoring środowiska, analizę danych i nowoczesne technologie ekologiczne.">
   <title>EcoData | Informatyka w ochronie środowiska</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,21 +25,27 @@
         <li><a href="#o-projekcie">O projekcie</a></li>
         <li><a href="#obszary">Obszary</a></li>
         <li><a href="#technologie">Technologie</a></li>
+        <li><a href="#pomiary">Pomiary</a></li>
+        <li><a href="#wykresy">Wykresy</a></li>
         <li><a href="#galeria">Galeria</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
       </ul></nav>
     </div>
   </header>
+
   <main>
     <section id="start" class="hero">
       <div class="container hero-grid">
-        <div>
+        <div class="hero-text">
           <p class="eyebrow">TECHNOLOGIA W SŁUŻBIE NATURZE</p>
           <h1>Lepsze środowisko zaczyna się od <em>danych.</em></h1>
           <p class="lead">Poznaj, jak informatyka pomaga obserwować zmiany w przyrodzie, analizować wyniki pomiarów i podejmować świadome decyzje dotyczące ochrony środowiska.</p>
-          <a class="button" href="#o-projekcie">Poznaj projekt 
-            <span aria-hidden="true">→</span>
-          </a>
+          <div class="hero-buttons">
+            <a class="button" href="#o-projekcie">Poznaj projekt
+              <span aria-hidden="true">→</span>
+            </a>
+            <button id="openModal" class="button button-outline" type="button">Pokaż komunikat</button>
+          </div>
         </div>
         <div class="hero-visual">
           <img class="hero-photo" src="images/photo1.webp" alt="Monitoring środowiska">
@@ -48,6 +55,7 @@
         </div>
       </div>
     </section>
+
     <section id="o-projekcie" class="section container">
       <p class="eyebrow">01 / O PROJEKCIE</p>
       <h2>Czym jest informatyka w ochronie środowiska?</h2>
@@ -63,6 +71,7 @@
         </aside>
       </div>
     </section>
+
     <section id="obszary" class="section section-soft">
       <div class="container">
         <p class="eyebrow">02 / OBSZARY ZASTOSOWAŃ</p>
@@ -97,11 +106,12 @@
               <p>Zdjęcia satelitarne i systemy GIS pomagają obserwować pokrycie terenu, roślinność oraz zmiany użytkowania gruntów.</p>
               <h4>Przykładowe dane</h4>
               <p>Powierzchnia terenów zielonych, typy pokrycia terenu i zmiany w czasie.</p>
-            </div
-            ></article>
+            </div>
+          </article>
         </div>
       </div>
     </section>
+
     <section id="technologie" class="section container">
       <p class="eyebrow">03 / NARZĘDZIA I TECHNOLOGIE</p>
       <h2>Od pomiaru do czytelnej informacji</h2>
@@ -113,7 +123,7 @@
           <p>Urządzenia pomiarowe mogą regularnie rejestrować parametry środowiska. Dane z czujników są następnie zapisywane i przygotowywane do analizy.</p>
           <p>W praktyce ważna jest nie tylko liczba pomiarów, ale również ich dokładność, częstotliwość oraz poprawne oznaczenie czasu i miejsca.</p>
         </div>
-        <img class="hero-photo" src="images/photo5.jpg" alt="Czujnik">
+        <img class="hero-photo feature-photo" src="images/photo5.jpg" alt="Czujnik">
       </div>
       <div class="feature reverse">
         <div class="feature-text">
@@ -122,18 +132,80 @@
           <p>Arkusze kalkulacyjne, języki programowania i narzędzia analityczne pomagają porządkować pomiary, obliczać statystyki i zauważać zależności.</p>
           <p>Wykresy oraz zestawienia pozwalają przedstawić skomplikowane informacje w zrozumiały sposób.</p>
         </div>
-        <img class="hero-photo" src="images/photo6.webp" alt="Wykres">
+        <img class="hero-photo feature-photo" src="images/photo6.webp" alt="Wykres">
       </div>
       <div class="feature">
         <div class="feature-text">
           <span class="step">ETAP 03</span>
           <h3>Mapy cyfrowe i GIS</h3>
           <p>Systemy informacji geograficznej (GIS) umożliwiają łączenie danych z ich położeniem. Dzięki temu można porównywać różne obszary i prezentować wyniki na mapach tematycznych.</p>
-          <p>Mapy przydają się m.in. do przedstawiania rozmieszczenia punktów pomiarowych i zmian w zagospodarowaniu terenu. </p>
+          <p>Mapy przydają się m.in. do przedstawiania rozmieszczenia punktów pomiarowych i zmian w zagospodarowaniu terenu.</p>
         </div>
-        <img class="hero-photo" src="images/photo7.png" alt="Mapa GIS">
+        <img class="hero-photo feature-photo" src="images/photo7.png" alt="Mapa GIS">
       </div>
     </section>
+
+    <!--json -->
+    <section id="pomiary" class="section section-soft">
+      <div class="container">
+        <p class="eyebrow">04 / DANE NA ŻYWO</p>
+        <h2>Pogoda i powietrze w miastach wojewódzkich</h2>
+        <p class="section-lead"> Wybierz miasto z listy lub kliknij znacznik na mapie, aby pobrać aktualne dane z serwisu Open-Meteo.</p>
+
+        <div class="pomiary-grid">
+          <div class="lista-panel">
+            <div class="lista-punktow" id="lista">
+              <ul id="listaPunktow"></ul>
+            </div>
+            <div class="przyciski">
+              <button id="dol" class="button button-outline" type="button">Przewiń w dół ↓</button>
+              <button id="gora" class="button button-outline" type="button">Przewiń na górę ↑</button>
+            </div>
+
+            <!-- mapa Leaflet -->
+            <div id="mapa" aria-label="Mapa miast wojewódzkich"></div>
+            <p class="mapa-podpis">Kliknij znacznik, aby wybrać miasto. Złoty znacznik = wybrane miasto.</p>
+          </div>
+
+          <div id="pogoda" class="pogoda" aria-live="polite">
+            <p class="pogoda-info">👈 Wybierz miasto z listy, aby zobaczyć aktualną pogodę, jakość powietrza i prognozę na 3 dni.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart.js -->
+    <section id="wykresy" class="section container">
+      <p class="eyebrow">05 / WYKRESY</p>
+      <h2>Dane środowiskowe na wykresach</h2>
+      <p class="section-lead">Pierwszy wykres korzysta z danych wpisanych na stałe w kodzie, drugi — z pliku JSON z listą miast i z danych pobranych z Open-Meteo.</p>
+
+      <div class="wykresy-grid">
+        <article class="wykres-karta">
+          <span class="step">WYKRES 01 · DANE STATYCZNE</span>
+          <h3>Normy stężenia pyłów zawieszonych</h3>
+          <p>Porównanie zaleceń Światowej Organizacji Zdrowia (WHO, 2021) z normami obowiązującymi w Polsce i Unii Europejskiej. Im niższa wartość, tym bardziej rygorystyczna norma.</p>
+          <div class="wykres-box wykres-box-normy">
+            <canvas id="wykresSlupkowy" role="img" aria-label="Wykres porównujący normy WHO oraz normy w Polsce i UE dla pyłów PM2.5 i PM10"></canvas>
+          </div>
+        </article>
+
+        <article class="wykres-karta">
+          <span class="step">WYKRES 02 · DANE Z JSON</span>
+          <h3>Pyły zawieszone w miastach wojewódzkich</h3>
+          <p>Aktualne stężenie PM10 i PM2.5 dla miast z pliku <code>punkty.json</code>, posortowane od najwyższego PM10. Kliknij słupek, aby zobaczyć miasto na mapie i jego prognozę.</p>
+          <div class="wykres-box wykres-box-miasta">
+            <canvas id="wykresPowietrza" role="img" aria-label="Wykres stężenia PM10 i PM2.5 w miastach wojewódzkich"></canvas>
+            <p class="ladowanie wykres-status" id="wykresStatus">Ładowanie danych...</p>
+          </div>
+          <div class="wykres-stopka">
+            <span id="wykresCzas">—</span>
+            <button id="odswiezWykres" class="galeria-btn" type="button">↻ Odśwież dane</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="section quote-section">
       <div class="container">
         <p class="eyebrow">DLACZEGO TO WAŻNE?</p>
@@ -141,50 +213,67 @@
         <p>Wiarygodne pomiary i przejrzyste prezentowanie wyników wspierają edukację ekologiczną oraz decyzje dotyczące środowiska.</p>
       </div>
     </section>
+
+    <!-- galeria -->
     <section id="galeria" class="section container">
-      <p class="eyebrow">04 / GALERIA</p>
+      <p class="eyebrow">06 / GALERIA</p>
       <h2>Środowisko w obiektywie</h2>
-      <div class="gallery">
-        <figure>
-          <img class="hero-photo" src="images/photo8.jpg" alt="Krajobraz">
-        </figure>
-        <figure>
-          <img class="hero-photo" src="images/photo9.jpg" alt="Krajobraz">
-        </figure>
-        <figure>
-          <img class="hero-photo" src="images/photo10.jpg" alt="Krajobraz">
-        </figure>
-        <figure>
-          <img class="hero-photo" src="images/photo11.jpg" alt="Krajobraz">
-        </figure>
-        <figure>
-          <img class="hero-photo" src="images/photo12.jpg" alt="Krajobraz">
-        </figure>
+      <p class="section-lead">Zdjęcia przesuwają się automatycznie. Najedź kursorem, aby zatrzymać pasek, użyj przycisków lub kliknij zdjęcie, aby je powiększyć.</p>
+
+      <div class="galeria" id="galeria-okno">
+        <div class="tor" id="tor">
+          <figure>
+            <img src="images/photo8.jpg" alt="Krajobraz 1" loading="lazy">
+            <figcaption>Krajobraz · 01</figcaption>
+          </figure>
+          <figure>
+            <img src="images/photo9.jpg" alt="Krajobraz 2" loading="lazy">
+            <figcaption>Krajobraz · 02</figcaption>
+          </figure>
+          <figure>
+            <img src="images/photo10.jpg" alt="Krajobraz 3" loading="lazy">
+            <figcaption>Krajobraz · 03</figcaption>
+          </figure>
+          <figure>
+            <img src="images/photo11.jpg" alt="Krajobraz 4" loading="lazy">
+            <figcaption>Krajobraz · 04</figcaption>
+          </figure>
+          <figure>
+            <img src="images/photo12.jpg" alt="Krajobraz 5" loading="lazy">
+            <figcaption>Krajobraz · 05</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="galeria-sterowanie">
+        <button class="galeria-btn" id="lewo" type="button" aria-label="Przewiń w lewo">◀</button>
+        <button class="galeria-btn galeria-btn-auto" id="auto" type="button">⏸ Pauza</button>
+        <button class="galeria-btn" id="prawo" type="button" aria-label="Przewiń w prawo">▶</button>
       </div>
     </section>
+
     <section id="kontakt" class="section section-soft">
       <div class="container contact-grid">
         <div>
-          <p class="eyebrow">05 / KONTAKT</p>
+          <p class="eyebrow">07 / KONTAKT</p>
           <h2>Masz pytanie o projekt?</h2>
           <p>Ta sekcja może służyć do kontaktu z autorem strony lub przesyłania pomysłów na nowe treści. Formularz jest demonstracyjny i nie wysyła wiadomości.</p>
           <p class="contact-hint">W przyszłości można dodać obsługę formularza i nowe materiały edukacyjne.</p>
         </div>
-        <form class="contact-form" onsubmit="return false;">
+        <form class="contact-form">
           <label for="name">Imię</label>
           <input id="name" name="name" type="text" placeholder="Twoje imię" required>
           <label for="email">Adres e-mail</label>
           <input id="email" name="email" type="email" placeholder="twoj@email.pl" required>
           <label for="message">Wiadomość</label>
-          <textarea id="message" name="message" rows="5" placeholder="Napisz wiadomość..." required>
-
-          </textarea>
-          <button type="submit" title="Formularz demonstracyjny — wysyłanie nie jest aktywne">Wyślij (demo) →</button>
+          <textarea id="message" name="message" rows="5" placeholder="Napisz wiadomość..." required></textarea>
+          <button type="submit">Wyślij (demo) →</button>
           <small>Formularz demonstracyjny — wiadomości nie są wysyłane.</small>
         </form>
       </div>
     </section>
   </main>
+
   <footer>
     <div class="container footer-inner">
       <a href="#start" class="logo">
@@ -195,5 +284,20 @@
       <a href="#start">Powrót na górę ↑</a>
     </div>
   </footer>
+
+  <!-- okno modalne -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTytul">
+    <div class="modal-content">
+      <button id="closeModal" class="close-btn" type="button" aria-label="Zamknij">×</button>
+      <h2 id="modalTytul">Komunikat</h2>
+      <p id="modalTekst"></p>
+      <img id="modalObraz" class="modal-obraz" alt="" hidden>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="scrypt.js"></script>
 </body>
 </html>
