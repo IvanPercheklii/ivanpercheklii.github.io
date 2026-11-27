@@ -1,0 +1,18 @@
+[
+  { "id": 1,  "nazwa": "Warszawa",     "wojewodztwo": "mazowieckie",         "lat": 52.2297, "lon": 21.0122 },
+  { "id": 2,  "nazwa": "Kraków",       "wojewodztwo": "małopolskie",         "lat": 50.0647, "lon": 19.9450 },
+  { "id": 3,  "nazwa": "Łódź",         "wojewodztwo": "łódzkie",             "lat": 51.7592, "lon": 19.4560 },
+  { "id": 4,  "nazwa": "Wrocław",      "wojewodztwo": "dolnośląskie",        "lat": 51.1079, "lon": 17.0385 },
+  { "id": 5,  "nazwa": "Poznań",       "wojewodztwo": "wielkopolskie",       "lat": 52.4064, "lon": 16.9252 },
+  { "id": 6,  "nazwa": "Gdańsk",       "wojewodztwo": "pomorskie",           "lat": 54.3520, "lon": 18.6466 },
+  { "id": 7,  "nazwa": "Szczecin",     "wojewodztwo": "zachodniopomorskie",  "lat": 53.4285, "lon": 14.5528 },
+  { "id": 8,  "nazwa": "Bydgoszcz",    "wojewodztwo": "kujawsko-pomorskie",  "lat": 53.1235, "lon": 18.0084 },
+  { "id": 9,  "nazwa": "Lublin",       "wojewodztwo": "lubelskie",           "lat": 51.2465, "lon": 22.5684 },
+  { "id": 10, "nazwa": "Białystok",    "wojewodztwo": "podlaskie",           "lat": 53.1325, "lon": 23.1688 },
+  { "id": 11, "nazwa": "Katowice",     "wojewodztwo": "śląskie",             "lat": 50.2649, "lon": 19.0238 },
+  { "id": 12, "nazwa": "Kielce",       "wojewodztwo": "świętokrzyskie",      "lat": 50.8661, "lon": 20.6286 },
+  { "id": 13, "nazwa": "Rzeszów",      "wojewodztwo": "podkarpackie",        "lat": 50.0412, "lon": 21.9991 },
+  { "id": 14, "nazwa": "Olsztyn",      "wojewodztwo": "warmińsko-mazurskie", "lat": 53.7784, "lon": 20.4801 },
+  { "id": 15, "nazwa": "Opole",        "wojewodztwo": "opolskie",            "lat": 50.6751, "lon": 17.9213 },
+  { "id": 16, "nazwa": "Zielona Góra", "wojewodztwo": "lubuskie",            "lat": 51.9356, "lon": 15.5062 }
+]
